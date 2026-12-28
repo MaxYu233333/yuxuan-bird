@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "channel": "beta",
+  "version": "1.0 Beta",
+  "build": "2.5.5",
+  "notes": {
+    "version": "1.0 Beta",
+    "date": "2026-12-28",
+    "zh": [
+      "新增可自选位置的 EXE 安装版",
+      "Windows 版现可选择 EXE 安装或 ZIP 解压使用。两版均基于内部最终版 2.5.5，共用本机图库和激活信息。首次启动向邀请人领取免费激活码。"
+    ],
+    "en": [
+      "Choose an installer or portable ZIP",
+      "Select an installation folder with the Windows EXE or extract the ZIP. Both use build 2.5.5 and share your local catalogue and activation. Ask your inviter for a free code on first launch."
+    ]
+  },
+  "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64.zip",
+  "sha256": "8cee48ad535ed60c334f12bd30de3cf0f8490a837fc03cad9c1e3a410170f165",
+  "size": 1089756285,
+  "activation": "free-invitation",
+  "platform": "windows-x64",
+  "packages": {
+    "installer": {
+      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64-Setup.exe",
+      "size": 1055046322,
+      "sha256": "cb7c4a5dbf3d241f9778dd2a41014795f7c0eea95c4704acd9d35b635aeb7325"
+    },
+    "portable": {
+      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64.zip",
+      "size": 1089756285,
+      "sha256": "8cee48ad535ed60c334f12bd30de3cf0f8490a837fc03cad9c1e3a410170f165"
+    }
+  }
+}
