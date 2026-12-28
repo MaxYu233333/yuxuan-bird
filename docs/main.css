@@ -175,3 +175,5 @@ summary{font-size:16px;gap:.5em}.info{gap:13px}.shortcuts{font-size:12px}.shortc
 @media(max-width:920px){.release{grid-template-columns:100%;gap:28px}}
 @media(max-width:520px){.options{gap:12px}.options .pill{gap:7px;padding:0 9px;font-size:15px}.options span{font-size:13px}.options small{font-size:12px}.options .pill svg{width:18px}.release .verify{margin-top:23px}}
 @media(max-width:362px){.options .pill{font-size:14px}.options .pill svg{display:none}.options .pill{min-height:45px}}
+
+#download .packages .upgrade-note{font-size:.96rem;line-height:1.65;margin:1.2rem 0 0;max-width:46em;white-space:normal}

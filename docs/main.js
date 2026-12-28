@@ -109,7 +109,7 @@ $("#copyLink").onclick=()=>{
  const selected=routes.find(a=>a.hasAttribute("aria-current"));
  const other=routes.find(a=>a!==selected);
  const links=[selected,other].map(a=>a.textContent+"　"+a.href.replace(/\/index\.html#/,"/#")).join("\n");
- const message=t("邀请你免费试用羽选 1.0 Beta（Windows 10/11 64 位）。任选一个地址下载，打不开可以换另一个。\n\n"+links+"\n\n推荐用 EXE 自选安装位置，也可以完整解压 ZIP 后运行「羽选 1.0 Beta.exe」。打开羽选，点「复制机器码」私发给我。我会给这台电脑签发激活码，收到后粘贴并点「激活并进入」。不用发主板序列号或照片。","Try YuXuan 1.0 Beta for Windows x64 (free, Chinese interface). Choose either download site.\n\n"+links+"\n\nInstall the EXE or extract the ZIP. Launch YuXuan and click 复制机器码. Send me the machine code privately. I’ll send a free code for your PC. Paste it and click 激活并进入.");
+ const message=t("邀请你免费试用羽选 1.1 Beta（Windows 10/11 64 位）。任选一个地址下载，打不开可以换另一个。\n\n"+links+"\n\n推荐用 EXE 自选安装位置，也可以完整解压 ZIP 后运行「羽选 1.1 Beta.exe」。打开羽选，点「复制机器码」私发给我。我会给这台电脑签发激活码，收到后粘贴并点「激活并进入」。不用发主板序列号或照片。","Try YuXuan 1.1 Beta for Windows x64 (free, Chinese interface). Choose either download site.\n\n"+links+"\n\nInstall the EXE or extract the ZIP. Launch YuXuan and click 复制机器码. Send me the machine code privately. I’ll send a free code for your PC. Paste it and click 激活并进入.");
  copy(message,$("#inviteStatus"));
 };
 

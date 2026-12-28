@@ -1,35 +1,37 @@
 {
   "schema": 1,
   "channel": "beta",
-  "version": "1.0 Beta",
-  "build": "2.5.5",
+  "version": "1.1 Beta",
+  "build": "1.1.0.260",
+  "sequence": 1100,
+  "updateFeed": "https://maxyu233333.github.io/yuxuan-bird/updates/beta-v2.json",
   "notes": {
-    "version": "1.0 Beta",
+    "version": "1.1 Beta",
     "date": "2026-12-28",
     "zh": [
-      "新增可自选位置的 EXE 安装版",
-      "Windows 版现可选择 EXE 安装或 ZIP 解压使用。两版均基于内部最终版 2.5.5，共用本机图库和激活信息。首次启动向邀请人领取免费激活码。"
+      "千张选片提速，新增图库检查与在线更新",
+      "分批建立照片索引，改进 RAW 与 JPG 配对、回收同步和鸟眼校准。新增图库检查、快照备份、单张 RAW 检测。支持手动检查签名更新、断点续传、离线更新和启动失败回退。"
     ],
     "en": [
-      "Choose an installer or portable ZIP",
-      "Select an installation folder with the Windows EXE or extract the ZIP. Both use build 2.5.5 and share your local catalogue and activation. Ask your inviter for a free code on first launch."
+      "Faster culling, catalogue checks and signed updates",
+      "Batch indexing speeds up large imports. Improved RAW and JPEG pairing, recycling and eye adjustments. Check the catalogue, create backups and test RAW files. Signed updates support resume, offline import and rollback."
     ]
   },
-  "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64.zip",
-  "sha256": "8cee48ad535ed60c334f12bd30de3cf0f8490a837fc03cad9c1e3a410170f165",
-  "size": 1089756285,
+  "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.1-beta/YuXuan-1.1-Beta-Windows-x64.zip",
+  "sha256": "f0c77e776d04d1abb325f403cf090118dbe84e87a93d7a376cc38445088ace40",
+  "size": 1067663932,
   "activation": "free-invitation",
   "platform": "windows-x64",
   "packages": {
     "installer": {
-      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64-Setup.exe",
-      "size": 1055046322,
-      "sha256": "cb7c4a5dbf3d241f9778dd2a41014795f7c0eea95c4704acd9d35b635aeb7325"
+      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.1-beta/YuXuan-1.1-Beta-Windows-x64-Setup.exe",
+      "size": 1055096270,
+      "sha256": "034ce7e6df8521a96b5e6ed633a92c95e4309dacac0de895bf6487efe0543002"
     },
     "portable": {
-      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.0-beta/YuXuan-1.0-Beta-Windows-x64.zip",
-      "size": 1089756285,
-      "sha256": "8cee48ad535ed60c334f12bd30de3cf0f8490a837fc03cad9c1e3a410170f165"
+      "download": "https://github.com/MaxYu233333/yuxuan-bird/releases/download/v1.1-beta/YuXuan-1.1-Beta-Windows-x64.zip",
+      "size": 1067663932,
+      "sha256": "f0c77e776d04d1abb325f403cf090118dbe84e87a93d7a376cc38445088ace40"
     }
   }
 }
