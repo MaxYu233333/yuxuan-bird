@@ -1,0 +1,67 @@
+name: Sync public beta status
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-beta-only
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'MaxYu233333/yuxuan-bird' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh public-beta/beta.json from the public site
+        env:
+          MIRROR_JOB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, re, time, http.client, sys
+          from datetime import datetime, timezone
+          repo = "MaxYu233333/yuxuan-bird"
+          branch = "public-beta"
+          dest = "/repos/" + repo + "/contents/beta.json"
+          def snapshot():
+              conn = http.client.HTTPSConnection("yuxuan-bird.mixedbeaver256.chatgpt.site", timeout=12)
+              try:
+                  conn.request("GET", "/api/beta-code", headers={"User-Agent":"YuXuan-Public-Mirror/1","Cache-Control":"no-cache","Accept":"application/json"})
+                  res = conn.getresponse()
+                  if res.status != 200 or not res.getheader("content-type","").startswith("application/json"):
+                      raise ValueError("No current public policy")
+                  data = json.loads(res.read(3072))
+              finally:
+                  conn.close()
+              if type(data.get("enabled")) is not bool: raise ValueError("Missing switch")
+              doc = {"enabled":data["enabled"]}
+              if doc["enabled"]:
+                  text = data.get("phrase")
+                  if not isinstance(text,str) or not 6<=len(text.encode("utf-16-le"))//2<=128 or text.strip()!=text or re.search(r"[\x00-\x1f\x7f-\x9f]",text): raise ValueError("Invalid public field")
+                  doc["phrase"] = text
+              doc["syncedAt"] = int(time.time()*1000)
+              doc["expiresAt"] = doc["syncedAt"] + 1800000
+              return doc
+          def payload(doc):
+              return base64.b64encode((json.dumps(doc,ensure_ascii=False,separators=(",",":"))+"\n").encode()).decode()
+          def sync():
+              auth=os.environ["MIRROR_JOB_TOKEN"]
+              def api(method,path,data=None):
+                  conn=http.client.HTTPSConnection("api.github.com",timeout=18)
+                  try:
+                      conn.request(method,path,body=json.dumps(data) if data else None,headers={"Authorization":"Bearer "+auth,"Accept":"application/vnd.github+json","Content-Type":"application/json","User-Agent":"YuXuan-Public-Mirror/1"})
+                      r=conn.getresponse()
+                      if not 200<=r.status<300: raise ValueError("GitHub status "+str(r.status))
+                      return json.loads(r.read())
+                  finally:
+                      conn.close()
+              old=api("GET",dest+"?ref="+branch)
+              now=snapshot()
+              api("PUT",dest,dict(message="Refresh temporary public beta status",branch=branch,sha=old["sha"],content=payload(now)))
+              print("Updated public status for 30 minutes")
+          if __name__=="__main__":
+              try:sync()
+              except Exception as e:print("Refresh stopped, no stale timestamp extended.",type(e).__name__);sys.exit(1)
+          PY
