@@ -116,26 +116,48 @@ $("#copyLink").onclick=()=>{
 (()=>{
  const box=$("#beta"),text=$("#betaText"),action=$("#betaCopy"),reload=$("#betaReload"),note=$("#betaInfo");
  if(!box)return;
- let visible=false,busy=false,epoch=0;
- const message=(main,detail)=>{text.textContent=main;note.textContent=detail;action.disabled=true};
+ const live=location.hostname==="maxyu233333.github.io"?"https://yuxuan-bird.mixedbeaver256.chatgpt.site/api/beta-code":"/api/beta-code";
+ const mirror="https://api.github.com/repos/MaxYu233333/yuxuan-bird/contents/beta.json?ref=public-beta";
+ const raw="https://raw.githubusercontent.com/MaxYu233333/yuxuan-bird/public-beta/beta.json";
+ let visible=false,busy=false,epoch=0,expiry=0,timer;
+ const message=(main,detail)=>{text.textContent=main;note.textContent=detail;action.disabled=true;expiry=0;clearTimeout(timer)};
  const reset=()=>{epoch++;busy=false;reload.disabled=false;message(t("正在获取口令…","Checking…"),"")};
+ const expired=()=>message(t("备用口令已过期","Mirror expired"),t("请刷新获取最新口令。","Refresh for a new passphrase."));
+ async function read(url,backup){
+  const ctl=new AbortController(),deadline=setTimeout(()=>ctl.abort(),backup?4300:2800);
+  try{
+   const res=await fetch(url,{headers:{Accept:url===mirror?"application/vnd.github.raw+json":"application/json"},cache:"no-store",credentials:"omit",redirect:"error",signal:ctl.signal});
+   if(!res.ok)throw Error();
+   const body=await res.text();if(body.length>4096)throw Error();
+   const d=JSON.parse(body);
+   if(typeof d?.enabled!=="boolean"||Object.keys(d).length!==(backup?3:1)+(d.enabled?1:0))throw Error();
+   if(backup&&(!Number.isSafeInteger(d.syncedAt)||!Number.isSafeInteger(d.expiresAt)||d.expiresAt-d.syncedAt!==1800000||d.syncedAt>Date.now()+60000||d.expiresAt<=Date.now()))throw Error();
+   if(d.enabled&&(typeof d.phrase!=="string"||d.phrase.trim()!==d.phrase||d.phrase.length<6||d.phrase.length>128||/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\u061C\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/u.test(d.phrase)))throw Error();
+   return d;
+  }finally{clearTimeout(deadline)}
+ }
  async function refresh(){
   if(busy||document.hidden)return;
   const seq=++epoch;busy=true;reload.disabled=true;
-  const control=new AbortController(),timer=setTimeout(()=>control.abort(),9500);
   try{
-   const api=location.hostname==="maxyu233333.github.io"?"https://yuxuan-bird.mixedbeaver256.chatgpt.site/api/beta-code":"/api/beta-code";
-   const res=await fetch(api,{cache:"no-store",credentials:"omit",redirect:"error",signal:control.signal});
-   if(!res.ok)throw Error();
-   const d=await res.json();if(seq!==epoch)return;
-   if(d.enabled===false)return message(t("公测已暂停","Beta paused"),t("已开通的电脑仍可使用。","Existing trials are unaffected."));
-   if(d.enabled!==true||typeof d.phrase!=="string"||!d.phrase)throw Error();
-   text.textContent=d.phrase;action.disabled=false;note.textContent=t("区分大小写，建议直接复制。","Case sensitive. Copy the full passphrase.");
-  }catch{if(seq===epoch)message(t("暂时无法获取口令","Could not load passphrase"),t("请检查网络，再点刷新。","Check your connection and refresh."))}
-  finally{clearTimeout(timer);if(seq===epoch){busy=false;reload.disabled=false}}
+   for(const url of [live,mirror,raw]){
+    const backup=url!==live;
+    const d=await read(url,backup).catch(()=>null);
+    if(seq!==epoch)return;
+    if(!d)continue;
+    if(!d.enabled)return message(t("公测已暂停","Beta paused"),t("已开通的电脑仍可使用。","Existing trials are unaffected."));
+    clearTimeout(timer);expiry=backup?d.expiresAt:0;
+    if(expiry)timer=setTimeout(expired,Math.max(0,expiry-Date.now()));
+    text.textContent=d.phrase;action.disabled=false;
+    note.textContent=backup?t("已切换至 GitHub 备用线路","Using the GitHub mirror"):t("区分大小写，建议直接复制。","Case sensitive. Copy the full passphrase.");
+    return;
+   }
+   message(t("暂时无法获取口令","Could not load passphrase"),t("两条线路暂时不可用，请稍后刷新。","Try both routes again later."));
+  }finally{if(seq===epoch){busy=false;reload.disabled=false}}
  }
  action.onclick=async()=>{
    if(action.disabled)return;
+   if(expiry&&Date.now()>=expiry)return expired();
    const current=text.textContent;
    try{await navigator.clipboard.writeText(current);if(text.textContent===current)note.textContent=t("已复制，回到羽选粘贴即可。","Copied. Paste it in YuXuan.")}
    catch{if(text.textContent===current){const range=document.createRange(),sel=getSelection();range.selectNodeContents(text);sel.removeAllRanges();sel.addRange(range);note.textContent=t("口令已选中，请手动复制。","Selected. Copy it manually.")}}
