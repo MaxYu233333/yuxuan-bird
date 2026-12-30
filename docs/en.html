@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111e19"><title>YuXuan · Bird photography for Windows</title><meta name="description" content="Sort bursts on your Windows PC, compare eye detail, identify birds and keep a personal record of the photographs you choose.">
 <link rel="alternate" type="application/rss+xml" title="YuXuan · Bird photography for Windows" href="feed-en.xml"><link rel="alternate" hreflang="zh-Hans" href="index.html"><link rel="alternate" hreflang="en" href="en.html">
-<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="kingfisher.jpg"><link rel="stylesheet" href="main.css?v=12"><script src="main.js?v=12" defer></script>
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="kingfisher.jpg"><link rel="stylesheet" href="main.css?v=13"><script src="main.js?v=13" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -25,7 +25,7 @@
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" alt="" width="36" height="36">羽选</a>
 <nav id="nav"><div class="drop"><button id="dropdown" aria-expanded="false" aria-controls="submenu">Features<i></i></button>
 <div id="submenu" hidden><a href="#features"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-grid"/></svg>Culling</a><a href="#records"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-birds"/></svg>Bird records</a></div></div>
-<a href="#download">Desktop</a><a href="#guide">Guide</a><a href="#updates">Updates</a></nav>
+<a href="#download">Desktop</a><a href="#beta">Beta code</a><a href="#guide">Guide</a><a href="#updates">Updates</a></nav>
 <div class="tools"><a class="language" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M12 3a9 9 0 1 1-.01 18A9 9 0 0 1 12 3Zm0 0q-8 9 0 18 8-9 0-18"/></svg>中文</a><a href="#download" class="pill">Download</a><button id="menu" aria-controls="nav" aria-label="Navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ic-menu"/></svg></button></div></div></header>
 <main>
 <section class="hero" aria-label="YuXuan Desktop">
@@ -77,6 +77,21 @@
 <li>Paste the code you receive and click “激活并进入”. You can then work offline.</li></ol>
 <small>One code per device. Contact your inviter before downloading or after a motherboard change. This non-commercial beta is unsigned. The app interface is in Chinese.</small></div>
 </div></section>
+<section id="beta" aria-labelledby="betaTitle">
+ <div class="wrap betaPanel">
+  <div class="betaIntro"><p>YuXuan Desktop · 7-day trial</p>
+   <h2 id="betaTitle">Beta passphrase</h2>
+   <p>Copy this passphrase, paste it into YuXuan and click 申请激活. No account needed.</p>
+   <small>For enrolled devices only, once per round. <a href="#download">1.1 Beta uses invitation codes</a></small>
+  </div>
+  <div class="betaValue">
+   <div class="betaRow"><strong id="betaText" dir="auto">Checking…</strong>
+    <button class="pill" id="betaCopy" disabled>Copy</button></div>
+   <div class="betaFoot"><span role="status" id="betaInfo">Case sensitive</span><button id="betaReload">Refresh</button></div>
+   <noscript>Enable JavaScript to retrieve the passphrase.</noscript>
+  </div>
+ </div>
+</section>
 <section id="guide" class="wrap info"><div><h2>User guide</h2><div class="shortcuts"><span><kbd>P</kbd> Pick</span><span><kbd>X</kbd> Reject</span><span><kbd>Q</kbd> Mark for deletion</span><span><kbd>F1</kbd> Guide</span></div></div><div><details open><summary>Which download should I choose?</summary><p>Use the EXE installer to select an empty writable folder and create shortcuts. For the ZIP version, extract the entire folder, keep the app directory next to the program, and launch 羽选 1.1 Beta.exe. Both packages have the same features. You only need one.</p></details><details ><summary>Can I move the installation?</summary><p>Choose another drive in Setup. To change an existing installation, quit YuXuan, uninstall it in Windows Settings and reinstall. Uninstalling leaves your original photos, library and activation intact. Your library and cache remain in your local Windows user profile.</p></details><details ><summary>How do I upgrade from 1.0 or 1.0.1?</summary><p>Quit YuXuan and run the installer in the existing location or extract the ZIP into a new folder. Your catalogue and valid activation stay with your Windows user account on the same PC. Catalogue backups do not include original photos.</p></details><details ><summary>How do I check for updates and test RAW files?</summary><p>In 本地工作区 → 更新与诊断, choose 检查更新 to check both signed feeds, or import an official .yxupdate file. Select a RAW file to test preview and sensor decoding. Some camera formats require Adobe DNG Converter.</p></details><details ><summary>How does activation work?</summary><p>The beta is free by invitation. Send the machine code shown at launch to your inviter, then paste the activation code to use YuXuan offline. The machine code is derived locally from motherboard information. Request a new code if you replace your board.</p></details><details ><summary>How do I start?</summary><p>Import a folder and begin with the first thumbnails. The default interval between shots in a burst is 1.5 seconds. Adjust it in Settings or return to your last photo with Continue.</p></details><details ><summary>Will RAW and JPEG appear twice?</summary><p>Pairs with a unique matching name in the same folder or standard RAW and JPG sibling folders display as one photo, with JPEG preferred. Some newer RAW files need Adobe DNG Converter for full decoding.</p></details><details ><summary>What do picking, cataloguing and exporting do?</summary><p>P flags a photo. Cataloguing records its location. Exporting makes a copy, with optional RAW-only output and XMP sidecars. Keep and back up the original files separately.</p></details><details ><summary>Which photographs need a review?</summary><p>Review lists catalogued photos without a confirmed identification. If you confirm 20 out of 50, 30 remain. All Imports also shows files outside the catalogue.</p></details><details ><summary>Does rejecting a photo delete it?</summary><p>Rejecting with X and temporarily shelving a record leave the originals in place. Q marks a photo for deletion. Confirming recycling affects real files including paired originals. Back them up and check the list carefully.</p></details><details ><summary>Which systems are supported? Can I work offline?</summary><p>Windows 10 or 11 x64 with WebView2 and .NET Framework 4.8. Culling and basic identification run locally without an account. Online map search, data updates and optional online chat use the network. The desktop interface is in Chinese.</p></details></div></section>
 <section id="updates" class="wrap info"><div><h2>Release notes</h2>
 <button id="subscribe" aria-expanded="false" aria-controls="subscription"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a15 15 0 0 1 15 15M4 11a9 9 0 0 1 9 9M5 18a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></svg>Subscribe via RSS</button>

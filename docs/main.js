@@ -112,4 +112,39 @@ $("#copyLink").onclick=()=>{
  const message=t("邀请你免费试用羽选 1.1 Beta（Windows 10/11 64 位）。任选一个地址下载，打不开可以换另一个。\n\n"+links+"\n\n推荐用 EXE 自选安装位置，也可以完整解压 ZIP 后运行「羽选 1.1 Beta.exe」。打开羽选，点「复制机器码」私发给我。我会给这台电脑签发激活码，收到后粘贴并点「激活并进入」。不用发主板序列号或照片。","Try YuXuan 1.1 Beta for Windows x64 (free, Chinese interface). Choose either download site.\n\n"+links+"\n\nInstall the EXE or extract the ZIP. Launch YuXuan and click 复制机器码. Send me the machine code privately. I’ll send a free code for your PC. Paste it and click 激活并进入.");
  copy(message,$("#inviteStatus"));
 };
-
+// The passphrase is never bundled into the page or saved in browser storage.
+(()=>{
+ const box=$("#beta"),text=$("#betaText"),action=$("#betaCopy"),reload=$("#betaReload"),note=$("#betaInfo");
+ if(!box)return;
+ let visible=false,busy=false,epoch=0;
+ const message=(main,detail)=>{text.textContent=main;note.textContent=detail;action.disabled=true};
+ const reset=()=>{epoch++;busy=false;reload.disabled=false;message(t("正在获取口令…","Checking…"),"")};
+ async function refresh(){
+  if(busy||document.hidden)return;
+  const seq=++epoch;busy=true;reload.disabled=true;
+  const control=new AbortController(),timer=setTimeout(()=>control.abort(),9500);
+  try{
+   const api=location.hostname==="maxyu233333.github.io"?"https://yuxuan-bird.mixedbeaver256.chatgpt.site/api/beta-code":"/api/beta-code";
+   const res=await fetch(api,{cache:"no-store",credentials:"omit",redirect:"error",signal:control.signal});
+   if(!res.ok)throw Error();
+   const d=await res.json();if(seq!==epoch)return;
+   if(d.enabled===false)return message(t("公测已暂停","Beta paused"),t("已开通的电脑仍可使用。","Existing trials are unaffected."));
+   if(d.enabled!==true||typeof d.phrase!=="string"||!d.phrase)throw Error();
+   text.textContent=d.phrase;action.disabled=false;note.textContent=t("区分大小写，建议直接复制。","Case sensitive. Copy the full passphrase.");
+  }catch{if(seq===epoch)message(t("暂时无法获取口令","Could not load passphrase"),t("请检查网络，再点刷新。","Check your connection and refresh."))}
+  finally{clearTimeout(timer);if(seq===epoch){busy=false;reload.disabled=false}}
+ }
+ action.onclick=async()=>{
+   if(action.disabled)return;
+   const current=text.textContent;
+   try{await navigator.clipboard.writeText(current);if(text.textContent===current)note.textContent=t("已复制，回到羽选粘贴即可。","Copied. Paste it in YuXuan.")}
+   catch{if(text.textContent===current){const range=document.createRange(),sel=getSelection();range.selectNodeContents(text);sel.removeAllRanges();sel.addRange(range);note.textContent=t("口令已选中，请手动复制。","Selected. Copy it manually.")}}
+ };
+ reload.onclick=refresh;
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)refresh()}).observe(box);
+ addEventListener("pagehide",reset);
+ addEventListener("pageshow",e=>{if(e.persisted)refresh()});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)reset();else if(visible||location.hash==="#beta")refresh()});
+ setInterval(()=>{if(visible&&!document.hidden)refresh()},30000);
+ if(location.hash==="#beta")refresh();
+})();
